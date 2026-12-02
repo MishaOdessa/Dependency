@@ -5,7 +5,7 @@ import sys
 from apkindex import find_package, get_dependencies, parse_index
 from repository import download_index
 
-# правила приема
+
 def build_parser():
     parser = argparse.ArgumentParser(
         description="Dependency graph visualizer for Alpine packages")
@@ -25,7 +25,7 @@ def build_parser():
                         help="skip packages whose name contains this")
     return parser
 
-# обработка ошибок
+
 def validate(config):
     if not config["package"].strip():
         raise ValueError("package name must not be empty")

@@ -9,7 +9,6 @@ NODE_VISITED = 2
 
 
 def strip_version(dep_name):
-    """Отрезает ограничение версии (например >=1.0) от имени зависимости."""
     for operator in VERSION_OPERATORS:
         if operator in dep_name:
             dep_name, _, _ = dep_name.partition(operator)
@@ -17,7 +16,6 @@ def strip_version(dep_name):
 
 
 def parse_test_repo(path):
-    """Читает тестовый файл графа ('A: B C') в словарь зависимостей."""
     graph_data = {}
     with open(path, encoding="utf-8") as handle:
         for raw_line in handle:
@@ -30,7 +28,6 @@ def parse_test_repo(path):
 
 
 def build_index_map(packages):
-    """Строит словарь зависимостей по именам пакетов и их токенам (p:)."""
     dep_map = {}
     for pkg in packages:
         name = pkg.get("P")

@@ -8,7 +8,6 @@ from repository import download_index
 
 
 def build_parser():
-    """Описание параметров командной строки."""
     parser = argparse.ArgumentParser(
         description="Dependency graph visualizer for Alpine packages")
     parser.add_argument("--package", required=True,
@@ -32,7 +31,6 @@ def build_parser():
 
 
 def validate(config):
-    """Проверка корректности переданных параметров."""
     if not config["package"].strip():
         raise ValueError("package name must not be empty")
     if not config["version"].strip():
@@ -47,7 +45,6 @@ def validate(config):
 
 
 def resolve_graph(config):
-    """Загружает данные и строит граф зависимостей."""
     if config["test_mode"]:
         dep_map = parse_test_repo(config["repo"])
         if config["package"] not in dep_map:
@@ -66,7 +63,6 @@ def resolve_graph(config):
 
 
 def print_graph(graph):
-    """Выводит граф зависимостей построчно."""
     if not graph:
         print("(empty graph)")
         return
@@ -76,7 +72,6 @@ def print_graph(graph):
 
 
 def print_load_order(order):
-    """Выводит порядок загрузки зависимостей."""
     if not order:
         print("(empty load order)")
         return
@@ -85,7 +80,6 @@ def print_load_order(order):
 
 
 def main():
-    """Точка входа: чтение аргументов, проверка и вывод результата."""
     config = vars(build_parser().parse_args())
     try:
         validate(config)

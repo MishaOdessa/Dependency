@@ -39,7 +39,7 @@ def validate(config):
     elif not config["repo"].startswith(("http://", "https://")):
         raise ValueError("repo must be an http(s) URL (or use --test-mode)")
 
-#
+
 def load_dependencies(config):
     if config["test_mode"]:
         raise RuntimeError("test mode is not supported yet")

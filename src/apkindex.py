@@ -1,8 +1,9 @@
 
-
 RELEASE_PREFIX = "-r"
 
+
 def parse_index(text):
+
     packages = []
     for block in text.split("\n\n"):
         package = {}
@@ -13,6 +14,7 @@ def parse_index(text):
             packages.append(package)
     return packages
 
+
 def find_package(packages, name, version):
     for package in packages:
         if package.get("P") != name:
@@ -22,6 +24,7 @@ def find_package(packages, name, version):
         if index_version == version or index_version.startswith(prefix):
             return package
     return None
+
 
 def get_dependencies(package):
     return package.get("D", "").split()

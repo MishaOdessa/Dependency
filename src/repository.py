@@ -8,8 +8,10 @@ INDEX_ARCHIVE = "APKINDEX.tar.gz"
 INDEX_FILE = "APKINDEX"
 TIMEOUT_SECONDS = 30
 
+
 def build_index_url(repo_url):
     return f"{repo_url.rstrip('/')}/{ARCH}/{INDEX_ARCHIVE}"
+
 
 def extract_index_text(data):
     try:
@@ -17,6 +19,7 @@ def extract_index_text(data):
             return archive.extractfile(INDEX_FILE).read().decode("utf-8")
     except (tarfile.TarError, KeyError, OSError) as error:
         raise RuntimeError(f"bad index archive: {error}") from error
+
 
 def download_index(repo_url):
     url = build_index_url(repo_url)

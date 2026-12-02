@@ -1,0 +1,6 @@
+digraph dependencies {
+    rankdir=LR;
+    node [shape=box];
+    "busybox" [style=filled, fillcolor="#cfe8ff"];
+    "busybox" -> "so:libc.musl-x86_64.so.1";
+}

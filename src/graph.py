@@ -1,17 +1,13 @@
 from collections import deque
 
 VERSION_OPERATORS = ("=", "<", ">", "~")
+CONFLICT_PREFIX = "!"
 PAIR_SEPARATOR = ":"
-
-
-NODE_VISITING = 1
-NODE_VISITED = 2
 
 
 def strip_version(dep_name):
     for operator in VERSION_OPERATORS:
-        if operator in dep_name:
-            dep_name, _, _ = dep_name.partition(operator)
+        dep_name, _, _ = dep_name.partition(operator)
     return dep_name
 
 
@@ -42,12 +38,16 @@ def build_index_map(packages):
 
 
 def is_filtered(name, filter_sub):
-    """Проверяет, нужно ли пропустить пакет по подстроке фильтра."""
     return bool(filter_sub) and filter_sub in name
 
 
+def clean_dependencies(raw_deps, filter_sub):
+    names = [strip_version(item) for item in raw_deps
+             if not item.startswith(CONFLICT_PREFIX)]
+    return [name for name in names if not is_filtered(name, filter_sub)]
+
+
 def build_dependency_graph(start_pkg, dep_map, filter_sub=""):
-    """Строит граф зависимостей обходом BFS без рекурсии."""
     if is_filtered(start_pkg, filter_sub):
         return {}
     graph = {start_pkg: []}
@@ -55,9 +55,7 @@ def build_dependency_graph(start_pkg, dep_map, filter_sub=""):
     queue = deque([start_pkg])
     while queue:
         current = queue.popleft()
-        raw_deps = dep_map.get(current, [])
-        clean_deps = [strip_version(item) for item in raw_deps]
-        visible = [d for d in clean_deps if not is_filtered(d, filter_sub)]
+        visible = clean_dependencies(dep_map.get(current, []), filter_sub)
         graph[current] = visible
         for dep in visible:
             if dep not in visited:
@@ -66,20 +64,20 @@ def build_dependency_graph(start_pkg, dep_map, filter_sub=""):
                 queue.append(dep)
     return graph
 
+
 def get_load_order(start_pkg, graph):
-    """Вычисляет порядок загрузки зависимостей (сначала глубокие, затем корневой)."""
     order = []
-    state = {}
-
-    def visit(node):
-        if state.get(node) in (NODE_VISITING, NODE_VISITED):
-            return
-        state[node] = NODE_VISITING
-        for dep in graph.get(node, []):
-            visit(dep)
-        state[node] = NODE_VISITED
-        order.append(node)
-
-    if start_pkg in graph:
-        visit(start_pkg)
+    if start_pkg not in graph:
+        return order
+    visited = {start_pkg}
+    stack = [(start_pkg, iter(graph.get(start_pkg, [])))]
+    while stack:
+        node, children = stack[-1]
+        child = next(children, None)
+        if child is None:
+            order.append(node)
+            stack.pop()
+        elif child not in visited:
+            visited.add(child)
+            stack.append((child, iter(graph.get(child, []))))
     return order

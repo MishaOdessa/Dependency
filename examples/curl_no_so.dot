@@ -1,0 +1,9 @@
+digraph dependencies {
+    rankdir=LR;
+    node [shape=box];
+    "curl" [style=filled, fillcolor="#cfe8ff"];
+    "curl" -> "libcurl";
+    "libcurl" -> "ca-certificates";
+    "ca-certificates" -> "/bin/sh";
+    "/bin/sh" -> "busybox";
+}

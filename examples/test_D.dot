@@ -1,0 +1,8 @@
+digraph dependencies {
+    rankdir=LR;
+    node [shape=box];
+    "D" [style=filled, fillcolor="#cfe8ff"];
+    "D" -> "B";
+    "B" -> "D";
+    "B" -> "E";
+}

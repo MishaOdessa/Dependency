@@ -1,0 +1,18 @@
+digraph dependencies {
+    rankdir=LR;
+    node [shape=box];
+    "nginx" [style=filled, fillcolor="#cfe8ff"];
+    "nginx" -> "/bin/sh";
+    "nginx" -> "so:libc.musl-x86_64.so.1";
+    "nginx" -> "so:libcrypto.so.3";
+    "nginx" -> "so:libpcre.so.1";
+    "nginx" -> "so:libssl.so.3";
+    "nginx" -> "so:libz.so.1";
+    "/bin/sh" -> "busybox";
+    "so:libcrypto.so.3" -> "so:libc.musl-x86_64.so.1";
+    "so:libpcre.so.1" -> "so:libc.musl-x86_64.so.1";
+    "so:libssl.so.3" -> "so:libc.musl-x86_64.so.1";
+    "so:libssl.so.3" -> "so:libcrypto.so.3";
+    "so:libz.so.1" -> "so:libc.musl-x86_64.so.1";
+    "busybox" -> "so:libc.musl-x86_64.so.1";
+}

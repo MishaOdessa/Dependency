@@ -67,7 +67,8 @@ def build_dependency_graph(start_pkg, dep_map, filter_sub=""):
     return graph
 
 def get_load_order(start_pkg, graph):
-    """Вычисляет порядок загрузки зависимостей (сначала глубокие, затем корневой)."""
+    """Вычисляет порядок загрузки зависимостей 
+    (сначала глубокие, затем корневой)."""
     order = []
     state = {}
 

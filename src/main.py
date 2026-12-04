@@ -3,7 +3,12 @@ import os
 import sys
 
 from apkindex import find_package, parse_index
-from graph import build_dependency_graph, build_index_map, get_load_order, parse_test_repo
+from graph import (
+    build_dependency_graph,
+    build_index_map,
+    get_load_order,
+    parse_test_repo,
+)
 from repository import download_index
 
 
